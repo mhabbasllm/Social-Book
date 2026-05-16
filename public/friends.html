@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friends | SocialBook</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="Shared/avatar.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .friends-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .friend-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+            border: 1px solid #ddd;
+            transition: box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+        }
+        .friend-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .friend-card-cover {
+            height: 120px;
+            background: linear-gradient(45deg, #3374d4, #4f46e5);
+            position: relative;
+        }
+        .friend-card-cover img { width: 100%; height: 100%; object-fit: cover; }
+        .friend-card-body {
+            padding: 12px;
+            text-align: center;
+            padding-top: 55px;
+            position: relative;
+            flex: 1;
+        }
+        .friend-card-avatar-wrapper {
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 4px;
+            background: white;
+            border-radius: 50%;
+        }
+        .friend-name {
+            font-weight: 700;
+            font-size: 17px;
+            color: #050505;
+            margin-bottom: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .friend-mutual { font-size: 13px; color: #65676b; margin-bottom: 15px; display: block; }
+        .btn-full { width: 100%; margin-bottom: 8px; font-weight: 600; padding: 9px; border-radius: 6px; cursor: pointer; border: none; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .btn-confirm { background: #1877f2; color: white; }
+        .btn-confirm:hover { background: #166fe5; }
+        .btn-delete { background: #e4e6eb; color: #050505; }
+        .btn-delete:hover { background: #d8dadf; }
+        .btn-requested { background: #e4e6eb; color: #050505; cursor: not-allowed; opacity: 0.8; }
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-top: 30px; padding-bottom: 10px; border-bottom: 1px solid #ddd; }
+        .section-header h2 { font-size: 20px; font-weight: 700; margin: 0; }
+        @media (max-width: 900px) { .friends-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px) { .friends-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; } .friend-card-cover { height: 100px; } .friend-card-body { padding-top: 45px; } .friend-name { font-size: 15px; } }
+    </style>
+</head>
+<body class="app-container">
+    <!-- Desktop Navbar -->
+    <nav class="social-navbar">
+        <div class="nav-left">
+            <div class="nav-logo" onclick="location.href='index.html'" style="cursor: pointer;">
+                <img src="Shared/AppLogo.png" alt="SocialBook">
+            </div>
+            <div class="nav-search position-relative">
+                <i class="fas fa-search text-muted"></i>
+                <input type="text" id="global-search-input" placeholder="Search SocialBook" autocomplete="off">
+                <div id="search-results-dropdown" class="nav-dropdown" style="display: none; top: 45px; left: 0; width: 300px; max-height: 400px; overflow-y: auto;">
+                    <div class="dropdown-body" id="search-results-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-center">
+            <div class="nav-tab" title="Home" onclick="location.href='index.html'">
+                <i class="fas fa-home"></i>
+            </div>
+            <div class="nav-tab active" title="Friends" onclick="location.href='friends.html'">
+                <i class="fas fa-user-friends"></i>
+            </div>
+            <div class="nav-tab" title="Watch">
+                <i class="fas fa-video"></i>
+            </div>
+            <div class="nav-tab" title="Marketplace">
+                <i class="fas fa-store"></i>
+            </div>
+            <div class="nav-tab" title="Groups">
+                <i class="fas fa-users"></i>
+            </div>
+        </div>
+
+        <div class="nav-right">
+            <a href="profile.html" class="nav-profile-link" id="nav-user-info">
+                <div id="nav-avatar-container" data-avatar data-size="28"></div>
+                <span class="nav-username-text" id="nav-username">User</span>
+            </a>
+            <div class="icon-circle-btn d-none d-md-flex">
+                <i class="fas fa-th"></i>
+            </div>
+            <div class="icon-circle-btn position-relative" id="requests-btn">
+                <i class="fas fa-user-plus"></i>
+                <span class="badge-count" style="display: none;">0</span>
+                
+                <!-- Friend Requests Dropdown -->
+                <div class="nav-dropdown" id="requests-dropdown" style="display: none;">
+                    <div class="dropdown-header">
+                        <h6>Friend Requests</h6>
+                        <a href="#" class="extra-small">See all</a>
+                    </div>
+                    <div class="dropdown-body" id="nav-requests-list">
+                        <div class="text-center py-3 text-muted">No pending requests</div>
+                    </div>
+                </div>
+            </div>
+            <div class="icon-circle-btn">
+                <i class="fas fa-bell"></i>
+            </div>
+            <div class="icon-circle-btn" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Navbar -->
+    <div class="mobile-nav">
+        <div class="mobile-nav-top">
+            <div class="mobile-logo" onclick="location.href='index.html'">
+                <i class="fa-solid fa-book-open"></i>
+            </div>
+            <div class="mobile-top-actions">
+                <div class="mobile-icon-btn">
+                    <i class="fab fa-facebook-messenger"></i>
+                </div>
+                <div class="mobile-icon-btn">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <div class="mobile-icon-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                </div>
+            </div>
+        </div>
+        <div class="mobile-nav-bottom">
+            <div class="mobile-tab" onclick="location.href='index.html'">
+                <i class="fas fa-home"></i>
+            </div>
+            <div class="mobile-tab">
+                <i class="fas fa-tv"></i>
+            </div>
+            <div class="mobile-tab">
+                <i class="fas fa-store"></i>
+            </div>
+            <div class="mobile-tab active">
+                <i class="fas fa-users"></i>
+            </div>
+            <div class="mobile-tab" onclick="location.href='profile.html'">
+                <i class="fas fa-user-circle"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="home-grid" style="margin-top: 15px;">
+        <!-- Left Sidebar -->
+        <aside class="left-sidebar">
+            <div class="sidebar-row" onclick="location.href='profile.html'">
+                <div data-avatar data-size="36" id="sidebar-avatar-container"></div>
+                <span id="sidebar-name">User Name</span>
+            </div>
+            <div class="sidebar-row active" onclick="location.href='friends.html'">
+                <i class="fas fa-user-group sidebar-icon" style="color: #ffffff;"></i>
+                <span>Friends</span>
+            </div>
+            <div class="sidebar-row">
+                <i class="fas fa-history sidebar-icon" style="color: #1877f2;"></i>
+                <span>Memories</span>
+            </div>
+            <div class="sidebar-row">
+                <i class="fas fa-bookmark sidebar-icon" style="color: #b069ff;"></i>
+                <span>Saved</span>
+            </div>
+            <div class="sidebar-row">
+                <i class="fas fa-users sidebar-icon" style="color: #2abba7;"></i>
+                <span>Groups</span>
+            </div>
+            <div class="sidebar-row">
+                <i class="fas fa-store sidebar-icon" style="color: #f7b928;"></i>
+                <span>Marketplace</span>
+            </div>
+            <div class="sidebar-row">
+                <i class="fas fa-video sidebar-icon" style="color: #f35369;"></i>
+                <span>Video</span>
+            </div>
+
+            <hr class="hr-sep" style="margin: 8px 0;">
+
+            <div class="sidebar-row">
+                <span class="text-muted fw-bold">Your shortcuts</span>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="wide-column" style="padding: 0 15px;">
+            <div id="requests-section" style="display: none;">
+                <div class="section-header">
+                    <h2>Friend Requests</h2>
+                    <a href="#" style="color: #1877f2; text-decoration: none; font-size: 14px;">See all</a>
+                </div>
+                <div class="friends-grid" id="requests-list"></div>
+            </div>
+
+            <div class="section-header">
+                <h2>People You May Know</h2>
+            </div>
+            <div class="friends-grid" id="suggestions-list"></div>
+        </main>
+
+        <!-- Right Sidebar -->
+        <aside class="right-sidebar">
+            <div class="contact-header">
+                <span>Contacts</span>
+                <div style="display: flex; gap: 15px;">
+                    <i class="fas fa-video"></i>
+                    <i class="fas fa-search"></i>
+                    <i class="fas fa-ellipsis-h"></i>
+                </div>
+            </div>
+            <div id="contacts-list"></div>
+        </aside>
+    </div>
+
+    <script src="Shared/avatar.js"></script>
+    <script src="js/friends.js"></script>
+</body>
+</html>

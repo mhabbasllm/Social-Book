@@ -1,0 +1,50 @@
+/* ==========================================================================
+   LOGIN COMPONENT STYLES
+   ========================================================================== */
+:root {
+  --sb-primary: #4f46e5;
+  --sb-primary-hover: #4338ca;
+}
+
+/* Custom Branding for Login */
+.auth-logo-text {
+  color: var(--sb-primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.auth-logo-icon {
+    height: 1.2em;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Login Button Overrides */
+.btn-sb-primary {
+  background-color: var(--sb-primary);
+}
+
+.btn-sb-primary:hover {
+  background-color: var(--sb-primary-hover);
+}
+
+/* Alerts for Login */
+.alert {
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    display: none;
+    text-align: left;
+}
+.alert-error {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+.alert-success {
+    background-color: #d1fae5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+}

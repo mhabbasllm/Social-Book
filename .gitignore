@@ -1,0 +1,9 @@
+node_modules
+
+database/socialbook.db
+
+public/uploads/posts/*
+
+public/uploads/profiles/*
+
+public/uploads/stories/*

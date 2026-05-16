@@ -1,0 +1,28 @@
+/* ==========================================================================
+   AVATAR COMPONENT STYLES
+   ========================================================================== */
+.app-avatar {
+    border-radius: 50%; /* Default to circle */
+    object-fit: cover;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: white;
+    user-select: none;
+    text-transform: uppercase;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+.avatar-placeholder {
+    background-color: #e4e6eb;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.avatar-placeholder i {
+    color: #8a8d91;
+}

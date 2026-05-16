@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialBook - Log In or Sign Up</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="auth-page-container">
+        <div class="auth-split-layout">
+            <!-- Left Side: Brand -->
+            <div class="auth-left-brand">
+                <h1 class="auth-logo-text">
+                    <img src="Shared/AppLogo.png" alt="Logo" class="auth-logo-icon">
+                    SocialBook
+                </h1>
+                <h2 class="auth-tagline">SocialBook helps you connect and share with the people in your life.</h2>
+            </div>
+
+            <!-- Right Side: Login Card -->
+            <div class="auth-right-content">
+                <div class="fb-card">
+                    <div id="login-alert" class="alert alert-error"></div>
+                    <form id="login-form">
+                        <div style="margin-bottom: 12px;">
+                            <input type="email" id="email" class="form-control" placeholder="Email address" required>
+                        </div>
+                        <div style="margin-bottom: 12px;">
+                            <input type="password" id="password" class="form-control" placeholder="Password" required>
+                        </div>
+
+                        <button type="submit" class="btn-fb-primary btn-sb-primary" style="margin-bottom: 16px;">
+                            Log In
+                        </button>
+
+                        <div style="margin-bottom: 16px;">
+                            <a href="#" style="font-size: 14px;">Forgotten password?</a>
+                        </div>
+
+                        <hr class="hr-sep">
+
+                        <div style="padding-top: 6px;">
+                            <a href="register.html" class="btn-fb-success my-link">
+                                Create new account
+                            </a>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="fb-footer-note">
+                    <p><strong>Create a Page</strong> for a celebrity, brand or business.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/login.js"></script>
+</body>
+</html>

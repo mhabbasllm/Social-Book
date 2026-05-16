@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up for SocialBook</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/register.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="auth-page-container" style="flex-direction: column;">
+        <div class="register-wrapper">
+            <h1 class="auth-logo-text" style="font-size: 50px; text-align: center; margin-bottom: 20px; justify-content: center;">
+                <img src="Shared/AppLogo.png" alt="Logo" class="auth-logo-icon">
+                SocialBook
+            </h1>
+
+            <div class="fb-card" style="text-align: left; padding: 10px 16px 20px; width: 100%;">
+                <div class="register-card-header">
+                    <h2>Create a new account</h2>
+                    <p>It's quick and easy.</p>
+                </div>
+
+                <div id="register-alert" class="alert"></div>
+
+                <form id="register-form">
+                    <div class="reg-grid">
+                        <input type="text" id="firstName" class="form-control" placeholder="First name" required>
+                        <input type="text" id="lastName" class="form-control" placeholder="Surname" required>
+                    </div>
+
+                    <span class="reg-label">Date of birth</span>
+                    <div class="reg-grid">
+                        <select id="birthDay" class="form-select" required></select>
+                        <select id="birthMonth" class="form-select" required>
+                            <option value="1">Jan</option>
+                            <option value="2">Feb</option>
+                            <option value="3">Mar</option>
+                            <option value="4">Apr</option>
+                            <option value="5">May</option>
+                            <option value="6">Jun</option>
+                            <option value="7">Jul</option>
+                            <option value="8">Aug</option>
+                            <option value="9">Sep</option>
+                            <option value="10">Oct</option>
+                            <option value="11">Nov</option>
+                            <option value="12">Dec</option>
+                        </select>
+                        <select id="birthYear" class="form-select" required></select>
+                    </div>
+
+                    <span class="reg-label">Gender</span>
+                    <div class="gender-container">
+                        <div class="gender-option">
+                            <label for="female">Female</label>
+                            <input type="radio" id="female" name="gender" value="female" required>
+                        </div>
+                        <div class="gender-option">
+                            <label for="male">Male</label>
+                            <input type="radio" id="male" name="gender" value="male">
+                        </div>
+                        <div class="gender-option">
+                            <label for="custom">Custom</label>
+                            <input type="radio" id="custom" name="gender" value="custom">
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 12px;">
+                        <input type="email" id="reg-email" class="form-control" placeholder="Email address" required>
+                    </div>
+
+                    <div style="margin-bottom: 12px;">
+                        <input type="password" id="reg-password" class="form-control" placeholder="New password" required>
+                    </div>
+
+                    <div class="fb-legal-text">
+                        By clicking Sign Up, you agree to our <a href="#">Terms</a>, <a href="#">Privacy Policy</a> and
+                        <a href="#">Cookies Policy</a>. You may receive email notifications from us and can opt out at any
+                        time.
+                    </div>
+
+                    <div style="text-align: center;">
+                        <button type="submit" class="btn-fb-success" style="width: 194px;">
+                            Sign Up
+                        </button>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 16px;">
+                        <a href="login.html" style="font-size: 15px;">Already have an account?</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="js/register.js"></script>
+</body>
+</html>

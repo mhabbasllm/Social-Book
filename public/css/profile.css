@@ -1,0 +1,100 @@
+.friend-avatar-row {
+    display: flex;
+    align-items: center;
+    padding-left: 0;
+}
+
+/* Target the component tags themselves for reliable overlapping in flexbox */
+.friend-avatar-row [data-avatar] {
+    margin-left: -12px;
+    z-index: 1;
+    transition: all 0.2s ease;
+}
+
+.friend-avatar-row [data-avatar]:first-child {
+    margin-left: 0;
+}
+
+.friend-avatar-row [data-avatar]:hover {
+    z-index: 10;
+    transform: translateY(-4px);
+}
+
+/* Styles for the image inside app-avatar */
+.friend-stacked-avatar {
+    border: 3px solid #fff !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* The 'more' dot style */
+.friend-more-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #e4e6eb;
+    border: 3px solid #fff;
+    margin-left: -12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: #050505;
+    z-index: 2;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    transition: background 0.2s;
+}
+
+.friend-more-dot:hover {
+    background: #d8dadf;
+    z-index: 11;
+}
+
+/* Profile specific styles */
+.profile-column {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.card-fb {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    padding: 16px;
+}
+
+/* Edit Profile Modal Custom Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1050;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 12px 28px 0 rgba(0, 0, 0, 0.2), 0 2px 4px 0 rgba(0, 0, 0, 0.1);
+    border: none;
+    max-width: 90vw;
+}
+
+.friend-grid-item {
+    transition: transform 0.2s, filter 0.2s;
+}
+
+.friend-grid-item:hover {
+    transform: scale(1.02);
+    filter: brightness(0.95);
+}
+
+.friend-grid-item [data-avatar] {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}

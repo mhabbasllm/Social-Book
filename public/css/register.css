@@ -1,0 +1,45 @@
+/* ==========================================================================
+   REGISTER COMPONENT STYLES
+   ========================================================================== */
+:root {
+  --sb-primary: #4f46e5;
+}
+
+/* Custom Branding for Register */
+.auth-logo-text {
+  color: var(--sb-primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.auth-logo-icon {
+    height: 1.2em;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Alerts for Register */
+.alert {
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    display: none;
+    text-align: left;
+}
+.alert-error {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}
+.alert-success {
+    background-color: #d1fae5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+}
+
+/* Any Register Specific Overrides */
+.btn-fb-success {
+    background-color: #10b981; /* Custom SocialBook Green */
+}
